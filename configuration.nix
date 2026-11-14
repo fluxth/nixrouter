@@ -19,6 +19,7 @@
     ./services/openssh.nix
     ./services/dnsproxy.nix
     ./services/ndppd.nix
+    ./services/ddns.nix
   ];
 
   sops = {
@@ -28,6 +29,8 @@
     age.keyFile = "/var/lib/sops/age/key.txt";
 
     secrets."pppoe_credentials/bbexcite" = { };
+    secrets."ddns/aws_credentials" = { };
+    secrets."ddns/envfile" = { };
   };
 
   boot.kernelPackages = pkgs.linuxPackages_latest;
