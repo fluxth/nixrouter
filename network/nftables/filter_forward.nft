@@ -21,22 +21,32 @@ chain forward {
   iifname $zone_lan_ifaces oifname $zone_wan_ifaces counter jump forward_lan_wan
   iifname $zone_lan_ifaces oifname $zone_wg0_ifaces counter jump forward_lan_wg0
   iifname $zone_lan_ifaces oifname $zone_wg1_ifaces counter jump forward_lan_wg1
+  iifname $zone_lan_ifaces oifname $zone_nat64_ifaces counter jump forward_lan_nat64
   iifname $zone_lan_ifaces oifname $zone_lan_ifaces counter accept # allow intra zone
   # from wan
   iifname $zone_wan_ifaces oifname $zone_lan_ifaces counter jump forward_wan_lan
   iifname $zone_wan_ifaces oifname $zone_wg0_ifaces counter jump forward_wan_wg0
   iifname $zone_wan_ifaces oifname $zone_wg1_ifaces counter jump forward_wan_wg1
+  iifname $zone_wan_ifaces oifname $zone_nat64_ifaces counter jump forward_wan_nat64
   iifname $zone_wan_ifaces oifname $zone_wan_ifaces counter drop # disallow intra zone
   # from wg0
   iifname $zone_wg0_ifaces oifname $zone_lan_ifaces counter jump forward_wg0_lan
   iifname $zone_wg0_ifaces oifname $zone_wan_ifaces counter jump forward_wg0_wan
   iifname $zone_wg0_ifaces oifname $zone_wg1_ifaces counter jump forward_wg0_wg1
+  iifname $zone_wg0_ifaces oifname $zone_nat64_ifaces counter jump forward_wg0_nat64
   iifname $zone_wg0_ifaces oifname $zone_wg0_ifaces counter reject # disallow intra zone
   # from wg1
   iifname $zone_wg1_ifaces oifname $zone_lan_ifaces counter jump forward_wg1_lan
   iifname $zone_wg1_ifaces oifname $zone_wan_ifaces counter jump forward_wg1_wan
   iifname $zone_wg1_ifaces oifname $zone_wg0_ifaces counter jump forward_wg1_wg0
+  iifname $zone_wg1_ifaces oifname $zone_nat64_ifaces counter jump forward_wg1_nat64
   iifname $zone_wg1_ifaces oifname $zone_wg1_ifaces counter reject # disallow intra zone
+  # from nat64
+  iifname $zone_nat64_ifaces oifname $zone_lan_ifaces counter jump forward_nat64_lan
+  iifname $zone_nat64_ifaces oifname $zone_wan_ifaces counter jump forward_nat64_wan
+  iifname $zone_nat64_ifaces oifname $zone_wg0_ifaces counter jump forward_nat64_wg0
+  iifname $zone_nat64_ifaces oifname $zone_wg1_ifaces counter jump forward_nat64_wg1
+  iifname $zone_nat64_ifaces oifname $zone_nat64_ifaces counter reject # disallow intra zone
 
   counter reject
 }
@@ -66,6 +76,13 @@ chain forward_lan_wg0 {
 # zone: lan -> wg1
 chain forward_lan_wg1 {
   meta l4proto { icmp, ipv6-icmp } counter accept
+
+  counter reject
+}
+
+# zone: lan -> nat64
+chain forward_lan_nat64 {
+  ip6 daddr $nat64_ipv6_prefix counter accept
 
   counter reject
 }
@@ -100,6 +117,11 @@ chain forward_wan_wg1 {
   counter drop
 }
 
+# zone: wan -> nat64
+chain forward_wan_nat64 {
+  counter drop
+}
+
 # zone: wg0 -> lan
 chain forward_wg0_lan {
   meta l4proto { icmp, ipv6-icmp } counter accept
@@ -121,6 +143,12 @@ chain forward_wg0_wan {
 chain forward_wg0_wg1 {
   meta l4proto { icmp, ipv6-icmp } counter accept
 
+  counter reject
+}
+
+# zone: wg0 -> nat64
+chain forward_wg0_nat64 {
+  # not allowed until nat64LowestIpv6MTU covers wg0MTU
   counter reject
 }
 
@@ -154,5 +182,38 @@ chain forward_wg1_wan {
 chain forward_wg1_wg0 {
   meta l4proto { icmp, ipv6-icmp } counter accept
 
+  counter reject
+}
+
+# zone: wg1 -> nat64
+chain forward_wg1_nat64 {
+  # not allowed until nat64LowestIpv6MTU covers wg1MTU
+  counter reject
+}
+
+# zone: nat64 -> lan
+chain forward_nat64_lan {
+  counter reject
+}
+
+# zone: nat64 -> wan
+chain forward_nat64_wan {
+  tcp flags syn tcp option maxseg size set rt mtu counter comment "tcp mss clamping"
+
+  # only translated ipv4 from the eamt range
+  meta nfproto ipv4 ip saddr $nat64_ipv4_eamt_prefix counter accept
+
+  counter reject
+}
+
+# zone: nat64 -> wg0
+chain forward_nat64_wg0 {
+  # replies are handled by ct state in forward
+  counter reject
+}
+
+# zone: nat64 -> wg1
+chain forward_nat64_wg1 {
+  # replies are handled by ct state in forward
   counter reject
 }

@@ -157,6 +157,19 @@ in
               constants.lanIpv6UlaHost
             ];
           };
+          # for when nat64 is down so these don't go out upstream
+          routes = [
+            {
+              Destination = constants.nat64Ipv6Prefix;
+              Type = "unreachable";
+              Metric = 4096;
+            }
+            {
+              Destination = constants.nat64Ipv4EamtPrefix;
+              Type = "unreachable";
+              Metric = 4096;
+            }
+          ];
           ipv6Prefixes = [
             {
               Prefix = constants.wanIpv6Prefix;
@@ -190,7 +203,7 @@ in
       {
         "400-wg0" = {
           matchConfig.Name = constants.wg0Iface;
-          linkConfig.MTUBytes = 1300;
+          linkConfig.MTUBytes = constants.wg0MTU;
           address = [
             constants.wg0Ipv6UlaHostPrefix
             constants.wg0Ipv4HostPrefix
@@ -200,11 +213,33 @@ in
       {
         "401-wg1" = {
           matchConfig.Name = constants.wg1Iface;
-          linkConfig.MTUBytes = 1394;
+          linkConfig.MTUBytes = constants.wg1MTU;
           address = [
             constants.wg1Ipv6HostPrefix
             constants.wg1Ipv6UlaHostPrefix
             constants.wg1Ipv4HostPrefix
+          ];
+        };
+      }
+      {
+        "500-nat64-host" = {
+          matchConfig.Name = constants.nat64Iface;
+          linkConfig = {
+            RequiredForOnline = "no";
+            MTUBytes = 65535;
+          };
+          networkConfig = {
+            IPv6Forwarding = true;
+            IPv4Forwarding = true;
+            IPv6AcceptRA = false;
+            # l3 netkit has no mac
+            LinkLocalAddressing = "no";
+            # install the routes even while the peer is down so rpf doesn't get irritated
+            ConfigureWithoutCarrier = true;
+          };
+          routes = [
+            { Destination = constants.nat64Ipv6Prefix; }
+            { Destination = constants.nat64Ipv4EamtPrefix; }
           ];
         };
       }

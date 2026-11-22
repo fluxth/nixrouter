@@ -36,10 +36,14 @@ in
 
       define wg1_ipv6_prefix = ${constants.wg1Ipv6Prefix}
 
+      define nat64_ipv6_prefix = ${constants.nat64Ipv6Prefix}
+      define nat64_ipv4_eamt_prefix = ${constants.nat64Ipv4EamtPrefix}
+
       define zone_wan_ifaces = { $wan_iface, $transix_iface, $pppoe_iface }
       define zone_lan_ifaces = { $lan_iface }
       define zone_wg0_ifaces = "${constants.wg0Iface}"
       define zone_wg1_ifaces = "${constants.wg1Iface}"
+      define zone_nat64_ifaces = "${constants.nat64Iface}"
 
       define self_ephemeral_port_range = ${constants.selfEphemeralPortStart}-${constants.selfEphemeralPortEnd}
 

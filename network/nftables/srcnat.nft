@@ -3,4 +3,8 @@ chain srcnat {
 
   # I know this is cursed, but I only get one /64 from upstream and it's not even a routed block
   oifname $wan_iface ip6 saddr $wg1_ipv6_prefix counter masquerade
+
+  # siit is stateless, every ipv6 source has to be in the eamt
+  # 100.64.0.0/24 is kept for the translator's own address, currently snatting to 100.64.1.0-100.64.255.254
+  oifname $zone_nat64_ifaces ip6 daddr $nat64_ipv6_prefix counter snat to fd64:64::6440:100-fd64:64::6440:fffe persistent
 }

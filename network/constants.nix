@@ -76,6 +76,7 @@ rec {
   ];
 
   wg0Iface = "wg0";
+  wg0MTU = "1300";
   wg0Ipv6UlaTemplatePrefix = "${ipv6UlaTemplatePrefix}:f0";
   wg0Ipv6UlaHost = "${wg0Ipv6UlaTemplatePrefix}::1";
   wg0Ipv6UlaHostPrefix = "${wg0Ipv6UlaHost}/128";
@@ -84,6 +85,7 @@ rec {
   wg0Ipv4HostPrefix = "${wg0Ipv4Host}/32";
 
   wg1Iface = "wg1";
+  wg1MTU = "1394";
   wg1Ipv6TemplatePrefix = "${ownedIpv6GuaTemplatePrefix}f1";
   wg1Ipv6Prefix = "${wg1Ipv6TemplatePrefix}::/64"; # for srcnat sadly
   wg1Ipv6Host = "${wg1Ipv6TemplatePrefix}::1";
@@ -94,6 +96,14 @@ rec {
   wg1Ipv4TemplatePrefix = "172.25.1";
   wg1Ipv4Host = "${wg1Ipv4TemplatePrefix}.1";
   wg1Ipv4HostPrefix = "${wg1Ipv4Host}/32";
+
+  nat64Iface = "nat64-host"; # netkit peer in the root netns
+  nat64Ipv6Prefix = "64:ff9b::/96"; # jool pool6, rfc6052 well-known prefix
+  nat64Ipv6EamtPrefix = "fd64:64::6440:0/112"; # eamt ipv6 side, lan gets nat66'd into this
+  nat64Ipv4EamtPrefix = "100.64.0.0/16"; # eamt ipv4 side
+  # lowest mtu of the ipv6 zones allowed into nat64, currently lan only
+  # lower it to wg0MTU or wg1MTU if those zones get allowed
+  nat64LowestIpv6MTU = 1500;
 
   fastpathIfaces = "{ enp4s0, enp5s0, enp6s0, enp7s0, enp8s0, eno1, eno2, eno3, eno4 }"; # nft set, for firewall
 
