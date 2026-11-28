@@ -6,7 +6,7 @@ chain input {
   iifname $wan_iface ip6 saddr $transix_endpoints ip6 nexthdr ipv4 accept
 
   # conntrack
-  ct state { established, related } accept
+  ct state { established, related } jump conntrack_accept
   ct state invalid counter drop
 
   # zone based stateful rules

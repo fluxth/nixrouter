@@ -52,6 +52,7 @@ in
           devices = ${constants.fastpathIfaces}
         }
 
+        include "${./nftables/filter_ratelimit.nft}"
         include "${./nftables/filter_prerouting.nft}"
         include "${./nftables/filter_input.nft}"
         include "${./nftables/filter_forward.nft}"

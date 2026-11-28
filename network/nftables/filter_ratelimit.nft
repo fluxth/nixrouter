@@ -1,0 +1,29 @@
+set ipv4_ratelimit_ping {
+  type ipv4_addr
+  size 65536
+  flags dynamic, timeout
+  timeout 30s
+}
+
+set ipv6_ratelimit_ping {
+  type ipv6_addr
+  size 65536
+  flags dynamic, timeout
+  timeout 30s
+}
+
+chain conntrack_accept {
+  iifname $zone_wan_ifaces jump ratelimit_wan
+
+  accept
+}
+
+chain ratelimit_wan {
+  icmp type echo-request add @ipv4_ratelimit_ping { ip saddr limit rate 5/second burst 10 packets } accept
+  icmp type echo-request counter drop
+
+  icmpv6 type echo-request add @ipv6_ratelimit_ping { ip6 saddr & ffff:ffff:ffff:ffff:: limit rate 5/second burst 10 packets } accept
+  icmpv6 type echo-request counter drop
+
+  return
+}
