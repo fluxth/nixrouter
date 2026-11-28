@@ -39,7 +39,7 @@ chain input_lan {
 chain input_wan {
   icmp type echo-request counter accept
   icmpv6 type { nd-router-solicit, nd-router-advert } counter accept
-  icmpv6 type { destination-unreachable, time-exceeded, echo-request, echo-reply } counter accept
+  icmpv6 type { destination-unreachable, time-exceeded, echo-request } counter accept
   icmpv6 type . icmpv6 code { nd-neighbor-solicit . 0, nd-neighbor-advert . 0 } counter accept
   icmpv6 type . icmpv6 code { packet-too-big . 0, parameter-problem . 0, parameter-problem . 1 } counter accept
   meta l4proto { icmp, ipv6-icmp } counter drop # count the rest

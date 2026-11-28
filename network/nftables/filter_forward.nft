@@ -71,7 +71,7 @@ chain forward_lan_wg1 {
 # zone: wan -> lan
 chain forward_wan_lan {
   icmp type echo-request counter accept
-  icmpv6 type { destination-unreachable, time-exceeded, echo-request, echo-reply } counter accept
+  icmpv6 type { destination-unreachable, time-exceeded, echo-request } counter accept
   icmpv6 type . icmpv6 code { packet-too-big . 0, parameter-problem . 0, parameter-problem . 1 } counter accept
   meta l4proto { icmp, ipv6-icmp } counter drop # count the rest
 
@@ -81,7 +81,7 @@ chain forward_wan_lan {
 # zone: wan -> wg0
 chain forward_wan_wg0 {
   icmp type echo-request counter accept
-  icmpv6 type { destination-unreachable, time-exceeded, echo-request, echo-reply } counter accept
+  icmpv6 type { destination-unreachable, time-exceeded, echo-request } counter accept
   icmpv6 type . icmpv6 code { packet-too-big . 0, parameter-problem . 0, parameter-problem . 1 } counter accept
   meta l4proto { icmp, ipv6-icmp } counter drop # count the rest
 
@@ -91,7 +91,7 @@ chain forward_wan_wg0 {
 # zone: wan -> wg1
 chain forward_wan_wg1 {
   icmp type echo-request counter accept
-  icmpv6 type { destination-unreachable, time-exceeded, echo-request, echo-reply } counter accept
+  icmpv6 type { destination-unreachable, time-exceeded, echo-request } counter accept
   icmpv6 type . icmpv6 code { packet-too-big . 0, parameter-problem . 0, parameter-problem . 1 } counter accept
   meta l4proto { icmp, ipv6-icmp } counter drop # count the rest
 
