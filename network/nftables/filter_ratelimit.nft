@@ -12,17 +12,17 @@ set ipv6_ratelimit_ping {
   timeout 30s
 }
 
-chain conntrack_accept {
-  iifname $zone_wan_ifaces jump ratelimit_wan
+chain ratelimit_packets {
+  iifname $zone_wan_ifaces jump ratelimit_packets_wan
 
-  accept
+  return
 }
 
-chain ratelimit_wan {
-  icmp type echo-request add @ipv4_ratelimit_ping { ip saddr limit rate 5/second burst 10 packets } accept
+chain ratelimit_packets_wan {
+  icmp type echo-request update @ipv4_ratelimit_ping { ip saddr limit rate 5/second burst 10 packets } return
   icmp type echo-request counter drop
 
-  icmpv6 type echo-request add @ipv6_ratelimit_ping { ip6 saddr & ffff:ffff:ffff:ffff:: limit rate 5/second burst 10 packets } accept
+  icmpv6 type echo-request update @ipv6_ratelimit_ping { ip6 saddr & ffff:ffff:ffff:ffff:: limit rate 5/second burst 10 packets } return
   icmpv6 type echo-request counter drop
 
   return

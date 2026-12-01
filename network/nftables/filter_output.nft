@@ -5,8 +5,10 @@ chain output {
   oif "lo" accept
   oifname $wan_iface ip6 daddr $transix_endpoints ip6 nexthdr ipv4 accept
 
+  jump ratelimit_packets
+
   # conntrack
-  ct state { established, related } jump conntrack_accept
+  ct state { established, related } accept
   ct state invalid counter drop
 
   # zone based stateful rules

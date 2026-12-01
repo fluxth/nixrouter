@@ -10,8 +10,10 @@ chain forward {
   # offload some established connections
   ct state established jump fastpath
 
+  jump ratelimit_packets
+
   # conntrack
-  ct state { established, related } jump conntrack_accept
+  ct state { established, related } accept
   ct state invalid counter drop
 
   # zone based stateful rules
