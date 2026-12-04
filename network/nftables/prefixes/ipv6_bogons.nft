@@ -156379,7 +156379,11 @@ set ipv6_bogons {
     2c0f:1e84::/30,
     2c0f:1e88::/29,
     2c0f:1e90::/28,
-    2c0f:1ea0::/27,
+    2c0f:1ea1::/32,
+    2c0f:1ea2::/31,
+    2c0f:1ea4::/30,
+    2c0f:1ea8::/29,
+    2c0f:1eb0::/28,
     2c0f:1ec1::/32,
     2c0f:1ec2::/31,
     2c0f:1ec4::/30,
@@ -159008,5 +159012,5 @@ set ipv6_bogons {
     8000::/1,
   }
 }
-# prefix count: 159002
-# last updated: 2026-12-04T04:55:01Z
+# prefix count: 159006
+# last updated: 2026-12-04T12:55:02Z
