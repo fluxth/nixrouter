@@ -20,6 +20,11 @@
       ];
 
       dnssec = true;
+
+      cache = true;
+      cache-size = 256000; # 250 KiB
+      cache-min-ttl = 60;
+      cache-max-ttl = 43200;
     };
   };
 }
