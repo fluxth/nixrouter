@@ -77,7 +77,8 @@ in
       sops
     ];
     openssh.authorizedKeys.keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILzo/1Jt86KbVV2gVFG27JqyxglPejOZrN/B6Eo/YDi5" # content of authorized_keys file
+      # TODO: rotate to ssh-mldsa44-ed25519 key when support more widespread
+      "ecdsa-sha2-nistp521 AAAAE2VjZHNhLXNoYTItbmlzdHA1MjEAAAAIbmlzdHA1MjEAAACFBAAwBrwGBxgBk1ICCyerUeNG/XGUoSAMNWqqfZ0rxEgtRzaiFQbUCJMvDh9+L6DFlUU1LMCkgp5TLXuxqFXI0tfbcQFP+E6Ua0ZVphQ+/Yx8ubGYEPFG+eDl9B4bTWjtB0mp7zEpC8zPJqnfJxXw1VJo2K1zqTMadwtPHcc01ysJJMPubg=="
     ];
   };
 
