@@ -8,7 +8,7 @@ import ipaddress
 from pathlib import Path
 import tempfile
 import shutil
-from ipaddress import IPv4Address, IPv4Network, IPv6Address, IPv6Network, ip_network
+from ipaddress import IPv4Address, IPv4Network, IPv6Address, IPv6Network
 from datetime import datetime, timezone
 from dataclasses import dataclass
 
@@ -35,7 +35,7 @@ class IPCidr:
     value: IPNetwork
 
 
-@dataclass(frozen=True)
+@dataclass
 class IPRange:
     start: IPAddress
     end: IPAddress
@@ -55,10 +55,12 @@ def fetch_bogon_list(url: str, set_type: SetType) -> Iterator[BogonListEntry]:
     match set_type:
         case "ipv4_addr":
             assert_excluded = ASSERT_EXCLUDED_IPV4
+            ip_network = IPv4Network
         case "ipv6_addr":
             assert_excluded = ASSERT_EXCLUDED_IPV6
+            ip_network = IPv6Network  # optimization: stock ip_network tries ipv4 first
 
-    last_ip_entry: IPCidr | IPRange | None = None
+    last_entry: IPCidr | IPRange | None = None
 
     with urllib.request.urlopen(url) as response:
         for binary_line in response:
@@ -92,31 +94,40 @@ def fetch_bogon_list(url: str, set_type: SetType) -> Iterator[BogonListEntry]:
                         f"fatal: excluded network found in bogon: {excluded}"
                     )
 
-            match last_ip_entry:
+            match last_entry:
                 case None:
-                    last_ip_entry = IPCidr(value=network)
+                    last_entry = IPCidr(value=network)
 
                 case IPCidr(value=last_network):
-                    if last_network[-1] + 1 == network[0]:
-                        last_ip_entry = IPRange(start=last_network[0], end=network[-1])
+                    # optimization: *_address fields are idiomatcally wrong, but faster
+                    last_network_start = last_network.network_address
+                    last_network_end = last_network.broadcast_address
+                    network_start = network.network_address
+                    network_end = network.broadcast_address
+
+                    if last_network_end + 1 == network_start:
+                        last_entry = IPRange(start=last_network_start, end=network_end)
                     else:
-                        yield last_ip_entry
-                        last_ip_entry = IPCidr(value=network)
+                        yield last_entry
+                        last_entry = IPCidr(value=network)
 
-                case IPRange(start=last_address_start, end=last_address_end):
-                    if last_address_end + 1 == network[0]:
-                        last_ip_entry = IPRange(
-                            start=last_address_start, end=network[-1]
-                        )
+                case IPRange(start=last_network_start, end=last_network_end):
+                    # optimization: *_address fields are idiomatcally wrong, but faster
+                    network_start = network.network_address
+                    network_end = network.broadcast_address
+
+                    if last_network_end + 1 == network_start:
+                        last_entry.end = network_end
                     else:
-                        yield last_ip_entry
-                        last_ip_entry = IPCidr(value=network)
+                        yield last_entry
+                        last_entry = IPCidr(value=network)
 
-    if last_ip_entry is not None:
-        yield last_ip_entry
-        last_ip_entry = None
+    if last_entry is not None:
+        yield last_entry
+        last_entry = None
 
-    assert last_ip_entry is None
+    assert last_entry is None
+
 
 HEADER = """\
 set {set_name} {{
