@@ -8,10 +8,11 @@ import ipaddress
 from pathlib import Path
 import tempfile
 import shutil
-from ipaddress import IPv4Address, IPv6Address, ip_network
+from ipaddress import IPv4Address, IPv4Network, IPv6Address, IPv6Network, ip_network
 from datetime import datetime, timezone
+from dataclasses import dataclass
 
-from typing import Iterator
+from typing import Iterator, Literal
 
 
 ASSERT_EXCLUDED_IPV4 = [
@@ -25,9 +26,39 @@ ASSERT_EXCLUDED_IPV6 = [
     IPv6Address("2404:8e00::feed:100"),  # other endpoints are in the same /48
 ]
 
+IPNetwork = IPv4Network | IPv6Network
+IPAddress = IPv4Address | IPv6Address
 
-def fetch_bogon_list(url: str) -> Iterator[str]:
-    assert_excluded = None
+
+@dataclass(frozen=True)
+class IPCidr:
+    value: IPNetwork
+
+
+@dataclass(frozen=True)
+class IPRange:
+    start: IPAddress
+    end: IPAddress
+
+
+@dataclass(frozen=True)
+class LastUpdated:
+    value: str
+
+
+BogonListEntry = IPCidr | IPRange | LastUpdated
+SetName = Literal["ipv4_bogons", "ipv6_bogons"]
+SetType = Literal["ipv4_addr", "ipv6_addr"]
+
+
+def fetch_bogon_list(url: str, set_type: SetType) -> Iterator[BogonListEntry]:
+    match set_type:
+        case "ipv4_addr":
+            assert_excluded = ASSERT_EXCLUDED_IPV4
+        case "ipv6_addr":
+            assert_excluded = ASSERT_EXCLUDED_IPV6
+
+    last_ip_entry: IPCidr | IPRange | None = None
 
     with urllib.request.urlopen(url) as response:
         for binary_line in response:
@@ -38,18 +69,22 @@ def fetch_bogon_list(url: str) -> Iterator[str]:
 
             if line[0] == "#":
                 if line.startswith("# last updated"):
-                    yield line
+                    unix_timestamp = float(
+                        line.lstrip("# last updated ").split(" ", maxsplit=1)[0]
+                    )
+                    timestamp = (
+                        datetime.fromtimestamp(
+                            timestamp=unix_timestamp, tz=timezone.utc
+                        )
+                        .isoformat()
+                        .replace("+00:00", "Z")
+                    )
+                    yield LastUpdated(value=timestamp)
 
                 continue
 
             # verify it actually is a prefix, raises ValueError if not
             network = ip_network(line)
-            if assert_excluded is None:
-                match network.version:
-                    case 4:
-                        assert_excluded = ASSERT_EXCLUDED_IPV4
-                    case 6:
-                        assert_excluded = ASSERT_EXCLUDED_IPV6
 
             for excluded in assert_excluded:
                 if excluded in network:
@@ -57,8 +92,31 @@ def fetch_bogon_list(url: str) -> Iterator[str]:
                         f"fatal: excluded network found in bogon: {excluded}"
                     )
 
-            yield line
+            match last_ip_entry:
+                case None:
+                    last_ip_entry = IPCidr(value=network)
 
+                case IPCidr(value=last_network):
+                    if last_network[-1] + 1 == network[0]:
+                        last_ip_entry = IPRange(start=last_network[0], end=network[-1])
+                    else:
+                        yield last_ip_entry
+                        last_ip_entry = IPCidr(value=network)
+
+                case IPRange(start=last_address_start, end=last_address_end):
+                    if last_address_end + 1 == network[0]:
+                        last_ip_entry = IPRange(
+                            start=last_address_start, end=network[-1]
+                        )
+                    else:
+                        yield last_ip_entry
+                        last_ip_entry = IPCidr(value=network)
+
+    if last_ip_entry is not None:
+        yield last_ip_entry
+        last_ip_entry = None
+
+    assert last_ip_entry is None
 
 HEADER = """\
 set {set_name} {{
@@ -100,46 +158,37 @@ def file_has_update(new: Path, old: Path) -> bool:
                 return True
 
 
-def process_bogon_file(url: str, dest: Path, set_name: str, set_type: str):
+def process_bogon_file(url: str, dest: Path, set_name: SetName, set_type: SetType):
     count = 0
     comments = []
 
     with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8") as tmp:
         tmp.write(HEADER.format(set_name=set_name, set_type=set_type))
 
-        for line in fetch_bogon_list(url):
-            if line[0] == "#":
-                if line.startswith("# last updated"):
-                    unix_timestamp = float(
-                        line.lstrip("# last updated ").split(" ", maxsplit=1)[0]
-                    )
-                    timestamp = (
-                        datetime.fromtimestamp(
-                            timestamp=unix_timestamp, tz=timezone.utc
-                        )
-                        .isoformat()
-                        .replace("+00:00", "Z")
-                    )
+        for entry in fetch_bogon_list(url, set_type):
+            match entry:
+                case LastUpdated(value=timestamp):
                     comments.append(f"# last updated: {timestamp}")
-                    continue
 
-                comments.append(line)
-                continue
+                case IPCidr(value=network):
+                    tmp.write(f"    {network},\n")
+                    count += 1
 
-            tmp.write(f"    {line},\n")
-            count += 1
+                case IPRange(start=start, end=end):
+                    tmp.write(f"    {start}-{end},\n")
+                    count += 1
 
         tmp.write(FOOTER)
-        tmp.write(f"# prefix count: {count}\n")
+        tmp.write(f"# entry count: {count}\n")
         tmp.write("\n".join(comments))
         tmp.write("\n")
 
         tmp.flush()
 
         if count == 0:
-            raise RuntimeError(f"fatal: got 0 prefixes from {set_name}")
+            raise RuntimeError(f"fatal: got 0 entries from {set_name}")
         else:
-            print(f"got {count} prefixes")
+            print(f"got {count} entries")
 
         new_file = Path(tmp.name)
 
