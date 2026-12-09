@@ -100,12 +100,13 @@ def fetch_bogon_list(url: str, set_type: SetType) -> Iterator[BogonListEntry]:
 
                 case IPCidr(value=last_network):
                     # optimization: *_address fields are idiomatcally wrong, but faster
-                    last_network_start = last_network.network_address
                     last_network_end = last_network.broadcast_address
                     network_start = network.network_address
-                    network_end = network.broadcast_address
 
                     if last_network_end + 1 == network_start:
+                        last_network_start = last_network.network_address
+                        network_end = network.broadcast_address
+
                         last_entry = IPRange(start=last_network_start, end=network_end)
                     else:
                         yield last_entry
@@ -114,9 +115,10 @@ def fetch_bogon_list(url: str, set_type: SetType) -> Iterator[BogonListEntry]:
                 case IPRange(start=last_network_start, end=last_network_end):
                     # optimization: *_address fields are idiomatcally wrong, but faster
                     network_start = network.network_address
-                    network_end = network.broadcast_address
 
                     if last_network_end + 1 == network_start:
+                        network_end = network.broadcast_address
+
                         last_entry.end = network_end
                     else:
                         yield last_entry
@@ -182,11 +184,11 @@ def process_bogon_file(url: str, dest: Path, set_name: SetName, set_type: SetTyp
                     comments.append(f"# last updated: {timestamp}")
 
                 case IPCidr(value=network):
-                    tmp.write(f"    {network},\n")
+                    tmp.write(f"    {network.compressed},\n")
                     count += 1
 
                 case IPRange(start=start, end=end):
-                    tmp.write(f"    {start}-{end},\n")
+                    tmp.write(f"    {start.compressed}-{end.compressed},\n")
                     count += 1
 
         tmp.write(FOOTER)
