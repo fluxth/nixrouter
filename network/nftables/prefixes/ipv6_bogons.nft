@@ -172,7 +172,7 @@ set ipv6_bogons {
     2001:588::/29,
     2001:5c0::/29,
     2001:678::/48,
-    2001:678:1464::-2001:67b:ffff:ffff:ffff:ffff:ffff:ffff,
+    2001:678:146c::-2001:67b:ffff:ffff:ffff:ffff:ffff:ffff,
     2001:67c:3000::-2001:67f:ffff:ffff:ffff:ffff:ffff:ffff,
     2001:7f8:b4::/48,
     2001:7f8:152::/48,
@@ -25792,7 +25792,6 @@ set ipv6_bogons {
     2803:6ba8::-2803:6bbf:ffff:ffff:ffff:ffff:ffff:ffff,
     2803:6bf0::/28,
     2803:6c70::/28,
-    2803:6cb0::/28,
     2803:6cf0::/28,
     2803:6d70::/28,
     2803:6db0::/28,
@@ -36044,7 +36043,8 @@ set ipv6_bogons {
     2804:9b89::-2804:9b8b:ffff:ffff:ffff:ffff:ffff:ffff,
     2804:9b8d::-2804:9b8f:ffff:ffff:ffff:ffff:ffff:ffff,
     2804:9b91::-2804:9b93:ffff:ffff:ffff:ffff:ffff:ffff,
-    2804:9b95::-2805:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9b95::-2804:9b97:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9b99::-2805:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:10::-2806:1ff:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:216:1::-2806:216:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:221::-2806:22f:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -36402,10 +36402,6 @@ set ipv6_bogons {
     2a0e:ec08::-2a0e:ec3f:ffff:ffff:ffff:ffff:ffff:ffff,
     2a10:c708::-2a10:c73f:ffff:ffff:ffff:ffff:ffff:ffff,
     2a11:8::-2a11:3f:ffff:ffff:ffff:ffff:ffff:ffff,
-    2a14:2380::/26,
-    2a14:2400::/26,
-    2a14:3100::/26,
-    2a14:37c0::/26,
     2a14:3980::/26,
     2a14:3a80::/26,
     2a14:3bc0::/26,
@@ -37323,5 +37319,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37317
-# last updated: 2026-12-10T20:55:01Z
+# entry count: 37313
+# last updated: 2026-12-11T08:55:02Z
