@@ -36076,8 +36076,7 @@ set ipv6_bogons {
     2806:45a::/32,
     2806:460::/32,
     2806:462::/32,
-    2806:491::-2806:492:ffff:ffff:ffff:ffff:ffff:ffff,
-    2806:496::/32,
+    2806:491::/32,
     2806:499::-2806:fff:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:1100::-280f:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
     2a00:cf0::/29,
@@ -37329,5 +37328,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37323
-# last updated: 2026-12-12T20:55:01Z
+# entry count: 37322
+# last updated: 2026-12-13T12:55:01Z
