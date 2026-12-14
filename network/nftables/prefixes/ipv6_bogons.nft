@@ -12352,7 +12352,8 @@ set ipv6_bogons {
     2402:8701::-2402:871f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8721::-2402:875f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8761::-2402:877f:ffff:ffff:ffff:ffff:ffff:ffff,
-    2402:8781::-2402:87ff:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8781::-2402:879f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:87a1::-2402:87ff:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8801::-2402:883f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8841::-2402:887f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8881::-2402:88bf:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -36406,6 +36407,7 @@ set ipv6_bogons {
     2a06:dd08::-2a06:dd3f:ffff:ffff:ffff:ffff:ffff:ffff,
     2a09:6308::-2a09:633f:ffff:ffff:ffff:ffff:ffff:ffff,
     2a09:be48::-2a09:be7f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2a09:d4c0::/26,
     2a0a:2788::-2a0a:27bf:ffff:ffff:ffff:ffff:ffff:ffff,
     2a0a:2fc8::-2a0a:2fff:ffff:ffff:ffff:ffff:ffff:ffff,
     2a0d:8d08::-2a0d:8d3f:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -37328,5 +37330,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37322
-# last updated: 2026-12-13T12:55:01Z
+# entry count: 37324
+# last updated: 2026-12-14T04:55:01Z
