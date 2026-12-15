@@ -29,8 +29,7 @@
       ];
       KexAlgorithms = [ "mlkem768x25519-sha256" ];
       HostKeyAlgorithms = "ssh-mldsa44-ed25519";
-      # TODO: limit to only ssh-mldsa44-ed25519 key when support more widespread
-      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519,ecdsa-sha2-nistp521";
+      PubkeyAcceptedAlgorithms = "ssh-mldsa44-ed25519";
 
       ClientAliveInterval = 60;
       ClientAliveCountMax = 2;
