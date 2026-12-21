@@ -12,6 +12,7 @@
   "schedule": ["before 7am"],
   "prHourlyLimit": 0,
   "prConcurrentLimit": 0,
+  "gitIgnoredAuthors": ["41898282+github-actions[bot]@users.noreply.github.com"],
   "nix": {
     "enabled": true
   },

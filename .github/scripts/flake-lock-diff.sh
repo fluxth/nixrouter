@@ -1,60 +1,116 @@
 #!/usr/bin/env bash
 set -euo pipefail
+export LC_ALL=C.UTF-8
 
-BASE_DIR=$(realpath "${1:?base checkout dir required}")
-OUT=${2:?output file required}
-MAX_BYTES=60000
+ATTR=nixosConfigurations.nixrouter.config.system.build.toplevel
+MAX_BYTES=64000
 
-QA_CONFIG='{ allowAliases = false; allowUnfree = true; }'
+base_ref=origin/main
+comment=
+amend=false
+branch=
+
+while [[ $# -gt 0 ]]; do
+  case $1 in
+    --base) base_ref=${2:?--base needs a ref}; shift 2 ;;
+    --comment) comment=$(realpath -m "${2:?--comment needs a file}"); shift 2 ;;
+    --amend) amend=true; shift ;;
+    --push) branch=${2:?--push needs a branch}; shift 2 ;;
+    *) echo "unknown argument: $1" >&2; exit 2 ;;
+  esac
+done
+
+cd "$(git rev-parse --show-toplevel)"
 
 tmp=$(mktemp -d)
-trap 'rm -rf "$tmp"' EXIT
+cleanup() {
+  git worktree remove --force "$tmp/base" 2>/dev/null || true
+  rm -rf "$tmp"
+}
+trap cleanup EXIT
 
-nixpkgs_src() {
-  nix eval --raw --impure --expr "(builtins.getFlake \"path:$1\").inputs.nixpkgs.outPath"
+base=$(git merge-base "$base_ref" HEAD)
+git worktree add --quiet --detach "$tmp/base" "$base"
+
+nix_cmd() {
+  nix --extra-experimental-features 'nix-command flakes' "$@"
 }
 
-nixpkgs_rev() {
-  jq -r '.nodes[.nodes.root.inputs.nixpkgs].locked.rev' "$1/flake.lock"
+system_path() {
+  nix_cmd build --no-link --print-out-paths "$1#$ATTR"
 }
 
-all_versions() {
-  nix-env -f "$1" -qa --json --arg config "$QA_CONFIG" --arg overlays '[]' | jq 'map_values(.version)'
+format_packages() {
+  sed -E 's/\x1b\[[0-9;]*m//g; s/, [+-]?[0-9.]+ [KMGTPE]iB$//' |
+    awk -F': ' '
+      !/ → / { next }
+      {
+        split($2, v, " → ")
+        old = v[1]; new = v[2]
+        if ((old == "∅" || old == "ε") && (new == "∅" || new == "ε")) next
+        if (old == "∅") print $1 ": added -> " new
+        else if (new == "∅") print $1 ": " old " -> deleted"
+        else print $1 ": " old " -> " new
+      }'
 }
 
-old_rev=$(nixpkgs_rev "$BASE_DIR")
-new_rev=$(nixpkgs_rev "$PWD")
+old=$(system_path "$tmp/base")
+new=$(system_path "$PWD")
 
-all_versions "$(nixpkgs_src "$BASE_DIR")" >"$tmp/old.json"
-all_versions "$(nixpkgs_src "$PWD")" >"$tmp/new.json"
+nix_cmd store diff-closures "$old" "$new" | format_packages >"$tmp/changes.txt"
 
-jq -n --slurpfile a "$tmp/old.json" --slurpfile b "$tmp/new.json" '
-  $a[0] as $o | $b[0] as $n | [
-    [ ($o | keys[]), ($n | keys[]) ] | unique[] | select($o[.] != $n[.]) | { attr: ., old: ($o[.] // "-"), new: ($n[.] // "-") }
-  ]
-' >"$tmp/changes.json"
+cat "$tmp/changes.txt"
 
-total=$(jq length "$tmp/changes.json")
+write_comment() {
+  printf '## Nix flake.lock update\n\n```text\n'
+  cat "$tmp/changes.txt"
+  printf '```\n'
+}
 
-{
-  echo "## Nix flake.lock update"
-  echo
-  echo "**nixpkgs:** \`${old_rev}\` -> \`${new_rev}\` ([compare](https://github.com/NixOS/nixpkgs/compare/${old_rev}...${new_rev}))"
-  echo
-  echo "${total} package version change(s)."
-  echo
-  echo "| Package | Old | New |"
-  echo "|---|---|---|"
-  jq -r '.[] | "| \(.attr) | \(.old) | \(.new) |"' "$tmp/changes.json"
-  echo
-} >"$OUT"
-
-if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
-  cat "$OUT" >>"$GITHUB_STEP_SUMMARY"
+if [[ -n $comment ]]; then
+  write_comment >"$comment"
+  if [[ -n ${GITHUB_STEP_SUMMARY:-} ]]; then
+    cat "$comment" >>"$GITHUB_STEP_SUMMARY"
+  fi
+  if [[ $(wc -c <"$comment") -gt $MAX_BYTES ]]; then
+    {
+      head -c "$((MAX_BYTES - 1000))" "$comment" | sed '$d'
+      printf '```\n\n**Truncated.**\n'
+    } >"$tmp/short.md"
+    cp "$tmp/short.md" "$comment"
+  fi
 fi
 
-if [[ $(wc -c <"$OUT") -gt $MAX_BYTES ]]; then
-  head -c "$MAX_BYTES" "$OUT" | sed '$d' >"$tmp/trunc.md"
-  mv "$tmp/trunc.md" "$OUT"
-  printf '\n\n**Truncated.**\n' >>"$OUT"
+if [[ -n $branch ]]; then
+  if [[ $branch != renovate/* ]]; then
+    echo "not a renovate branch, commit left alone" >&2
+    exit 0
+  fi
+  amend=true
+fi
+
+[[ $amend == true ]] || exit 0
+
+if [[ $(git rev-list --count "$base..HEAD") != 1 ]]; then
+  echo "expected exactly one commit on top of $base_ref, commit left alone" >&2
+  exit 0
+fi
+
+if ! git diff --quiet HEAD; then
+  echo "tracked files have uncommitted changes, refusing to amend" >&2
+  exit 1
+fi
+
+{ git log -1 --format=%s; echo; cat "$tmp/changes.txt"; } >"$tmp/msg.txt"
+
+if [[ $(git log -1 --format=%B | git stripspace) == $(git stripspace <"$tmp/msg.txt") ]]; then
+  echo "commit message already up to date" >&2
+  exit 0
+fi
+
+before=$(git rev-parse HEAD)
+git commit --quiet --amend --cleanup=whitespace -F "$tmp/msg.txt"
+
+if [[ -n $branch ]]; then
+  git push --force-with-lease="$branch:$before" origin "HEAD:refs/heads/$branch"
 fi
