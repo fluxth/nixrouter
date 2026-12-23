@@ -9,11 +9,11 @@ NixOS based Linux Router
 - Multi-port 2.5G and 10G local networking
 - IPv4 and IPv6 support
 - IPoE, DS-Lite, PPPoE internet connections
-- Zone-based firewall with spoofed traffic filtering
-- Automatically updated block lists
-- Fast handling of established connections
-- IPv4 access over IPv6 (NAT64)
-- WireGuard VPN for remote access
+- Zone-based firewall with strict reverse path filter
+- Automatically updated bogon block lists
+- Offloading established connections using flowtable
+- NAT64 PLAT using Jool
+- WireGuard VPN
 - Encrypted DNS with caching
 - Dynamic DNS through AWS Route 53
 - Key-only SSH with quantum-resistant encryption
