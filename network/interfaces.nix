@@ -150,6 +150,7 @@ in
             PoolOffset = 0;
             PoolSize = 200;
             DNS = [ constants.lanIpv4Host ];
+            SendOption = [ "108:uint32:86400" ];
           };
           ipv6SendRAConfig = {
             DNS = [
@@ -180,6 +181,12 @@ in
               Prefix = constants.lanIpv6UlaPrefix;
               OnLink = true;
               AddressAutoconfiguration = true;
+            }
+          ];
+          ipv6PREF64Prefixes = [
+            {
+              Prefix = constants.nat64Ipv6Prefix;
+              LifetimeSec = 65528;
             }
           ];
         };
