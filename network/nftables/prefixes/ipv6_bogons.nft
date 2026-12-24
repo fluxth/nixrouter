@@ -461,10 +461,14 @@ set ipv6_bogons {
     2001:df0:da1::-2001:df0:dbf:ffff:ffff:ffff:ffff:ffff,
     2001:df0:dc1::-2001:df0:ddf:ffff:ffff:ffff:ffff:ffff,
     2001:df0:de1::-2001:df0:dff:ffff:ffff:ffff:ffff:ffff,
-    2001:df0:e01::-2001:df0:e3f:ffff:ffff:ffff:ffff:ffff,
-    2001:df0:e41::-2001:df0:e7f:ffff:ffff:ffff:ffff:ffff,
-    2001:df0:e81::-2001:df0:ebf:ffff:ffff:ffff:ffff:ffff,
-    2001:df0:ec1::-2001:df0:eff:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:e01::-2001:df0:e1f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:e21::-2001:df0:e3f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:e41::-2001:df0:e5f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:e61::-2001:df0:e7f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:e81::-2001:df0:e9f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:ea1::-2001:df0:ebf:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:ec1::-2001:df0:edf:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:ee1::-2001:df0:eff:ffff:ffff:ffff:ffff:ffff,
     2001:df0:f01::-2001:df0:f3f:ffff:ffff:ffff:ffff:ffff,
     2001:df0:f41::-2001:df0:f7f:ffff:ffff:ffff:ffff:ffff,
     2001:df0:f81::-2001:df0:fbf:ffff:ffff:ffff:ffff:ffff,
@@ -12388,8 +12392,7 @@ set ipv6_bogons {
     2402:89e1::-2402:89ff:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8a01::-2402:8a1f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8a21::-2402:8a3f:ffff:ffff:ffff:ffff:ffff:ffff,
-    2402:8a41::-2402:8a5f:ffff:ffff:ffff:ffff:ffff:ffff,
-    2402:8a61::-2402:8a7f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8a41::-2402:8a7f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8a81::-2402:8a9f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8aa1::-2402:8abf:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8ac1::-2402:8adf:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -17519,7 +17522,7 @@ set ipv6_bogons {
     2602:81f:c100::-2602:81f:cfff:ffff:ffff:ffff:ffff:ffff,
     2602:81f:d100::-2602:81f:dfff:ffff:ffff:ffff:ffff:ffff,
     2602:81f:e100::-2602:81f:efff:ffff:ffff:ffff:ffff:ffff,
-    2602:81f:f100::-2602:f20b:ffff:ffff:ffff:ffff:ffff:ffff,
+    2602:81f:f100::-2602:f208:ffff:ffff:ffff:ffff:ffff:ffff,
     2602:f21e::/32,
     2602:f2a7:100::-2602:f2a7:ffff:ffff:ffff:ffff:ffff:ffff,
     2602:f79c:1000::-2602:f79c:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -37448,5 +37451,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37442
-# last updated: 2026-12-24T12:55:01Z
+# entry count: 37445
+# last updated: 2026-12-24T20:55:01Z
