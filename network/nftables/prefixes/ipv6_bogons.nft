@@ -471,8 +471,10 @@ set ipv6_bogons {
     2001:df0:ea1::-2001:df0:ebf:ffff:ffff:ffff:ffff:ffff,
     2001:df0:ec1::-2001:df0:edf:ffff:ffff:ffff:ffff:ffff,
     2001:df0:ee1::-2001:df0:eff:ffff:ffff:ffff:ffff:ffff,
-    2001:df0:f01::-2001:df0:f3f:ffff:ffff:ffff:ffff:ffff,
-    2001:df0:f41::-2001:df0:f7f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:f01::-2001:df0:f1f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:f21::-2001:df0:f3f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:f41::-2001:df0:f5f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:f61::-2001:df0:f7f:ffff:ffff:ffff:ffff:ffff,
     2001:df0:f81::-2001:df0:fbf:ffff:ffff:ffff:ffff:ffff,
     2001:df0:fc1::-2001:df0:103f:ffff:ffff:ffff:ffff:ffff,
     2001:df0:1041::-2001:df0:107f:ffff:ffff:ffff:ffff:ffff,
@@ -12401,7 +12403,8 @@ set ipv6_bogons {
     2402:8ae1::-2402:8aff:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8b01::-2402:8b1f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8b21::-2402:8b3f:ffff:ffff:ffff:ffff:ffff:ffff,
-    2402:8b41::-2402:8b7f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8b41::-2402:8b5f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8b61::-2402:8b7f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8b81::-2402:8bbf:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8bc1::-2402:8bff:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8c01::-2402:8c3f:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -37457,5 +37460,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37451
-# last updated: 2026-12-28T00:55:01Z
+# entry count: 37454
+# last updated: 2026-12-28T20:55:01Z
