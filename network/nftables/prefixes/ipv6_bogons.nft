@@ -36097,7 +36097,12 @@ set ipv6_bogons {
     2804:9bbd::-2804:9bbf:ffff:ffff:ffff:ffff:ffff:ffff,
     2804:9bc1::-2804:9bc3:ffff:ffff:ffff:ffff:ffff:ffff,
     2804:9bc5::-2804:9bc7:ffff:ffff:ffff:ffff:ffff:ffff,
-    2804:9bc9::-2805:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9bc9::-2804:9bcb:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9bcd::-2804:9bcf:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9bd1::-2804:9bd3:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9bd5::-2804:9bd7:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9bd9::-2804:9bdb:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9bdd::-2805:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:10::-2806:1ff:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:216:1::-2806:216:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:221::-2806:22f:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -37462,5 +37467,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37456
-# last updated: 2026-12-30T00:55:01Z
+# entry count: 37461
+# last updated: 2026-12-30T04:55:02Z
