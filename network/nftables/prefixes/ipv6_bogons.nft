@@ -172,11 +172,7 @@ set ipv6_bogons {
     2001:588::/29,
     2001:5c0::/29,
     2001:678::/48,
-    2001:678:720::/46,
-    2001:678:f08::/46,
     2001:678:14b8::-2001:67b:ffff:ffff:ffff:ffff:ffff:ffff,
-    2001:67c:fe4::/46,
-    2001:67c:2f90::/46,
     2001:67c:3000::-2001:67f:ffff:ffff:ffff:ffff:ffff:ffff,
     2001:7f8:152::/48,
     2001:7f8:169::/48,
@@ -25868,7 +25864,7 @@ set ipv6_bogons {
     2803:7470::/28,
     2803:74f0::/28,
     2803:7570::/28,
-    2803:75a0::/27,
+    2803:75b0::/28,
     2803:75f0::/28,
     2803:7670::/28,
     2803:76b0::/28,
@@ -25935,7 +25931,7 @@ set ipv6_bogons {
     2803:8c70::/28,
     2803:8cf0::/28,
     2803:8d70::/28,
-    2803:8da0::/27,
+    2803:8db0::/28,
     2803:8df0::/28,
     2803:8e41::-2803:8e4f:ffff:ffff:ffff:ffff:ffff:ffff,
     2803:8e70::/28,
@@ -36102,7 +36098,8 @@ set ipv6_bogons {
     2804:9bd1::-2804:9bd3:ffff:ffff:ffff:ffff:ffff:ffff,
     2804:9bd5::-2804:9bd7:ffff:ffff:ffff:ffff:ffff:ffff,
     2804:9bd9::-2804:9bdb:ffff:ffff:ffff:ffff:ffff:ffff,
-    2804:9bdd::-2805:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9bdd::-2804:9bdf:ffff:ffff:ffff:ffff:ffff:ffff,
+    2804:9be1::-2805:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:10::-2806:1ff:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:216:1::-2806:216:ffff:ffff:ffff:ffff:ffff:ffff,
     2806:221::-2806:22f:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -36382,7 +36379,6 @@ set ipv6_bogons {
     2a02:7e40::/27,
     2a03:40::/27,
     2a03:100::/27,
-    2a03:5c0::/26,
     2a03:d80::/27,
     2a03:e80::/27,
     2a03:1440::/27,
@@ -36439,7 +36435,6 @@ set ipv6_bogons {
     2a03:a440::/27,
     2a03:a5c0::/27,
     2a03:a940::/27,
-    2a03:f0c0::/26,
     2a04:5c0::/27,
     2a04:1f00::/27,
     2a04:2500::/26,
@@ -36454,6 +36449,7 @@ set ipv6_bogons {
     2a04:a440::/27,
     2a04:b100::/26,
     2a04:be00::/27,
+    2a04:ddc0::/26,
     2a04:f300::/28,
     2a04:f320::/27,
     2a04:fec0::/27,
@@ -37468,5 +37464,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37462
-# last updated: 2026-12-30T16:55:01Z
+# entry count: 37458
+# last updated: 2026-12-31T04:55:01Z
