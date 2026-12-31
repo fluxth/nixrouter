@@ -478,8 +478,10 @@ set ipv6_bogons {
     2001:df0:fc1::-2001:df0:fdf:ffff:ffff:ffff:ffff:ffff,
     2001:df0:fe1::-2001:df0:101f:ffff:ffff:ffff:ffff:ffff,
     2001:df0:1021::-2001:df0:103f:ffff:ffff:ffff:ffff:ffff,
-    2001:df0:1041::-2001:df0:107f:ffff:ffff:ffff:ffff:ffff,
-    2001:df0:1081::-2001:df0:10bf:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:1041::-2001:df0:105f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:1061::-2001:df0:107f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:1081::-2001:df0:109f:ffff:ffff:ffff:ffff:ffff,
+    2001:df0:10a1::-2001:df0:10bf:ffff:ffff:ffff:ffff:ffff,
     2001:df0:10c1::-2001:df0:10ff:ffff:ffff:ffff:ffff:ffff,
     2001:df0:1101::-2001:df0:113f:ffff:ffff:ffff:ffff:ffff,
     2001:df0:1141::-2001:df0:117f:ffff:ffff:ffff:ffff:ffff,
@@ -12405,7 +12407,8 @@ set ipv6_bogons {
     2402:8b61::-2402:8b7f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8b81::-2402:8b9f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8ba1::-2402:8bbf:ffff:ffff:ffff:ffff:ffff:ffff,
-    2402:8bc1::-2402:8bff:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8bc1::-2402:8bdf:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8be1::-2402:8bff:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8c01::-2402:8c3f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8c41::-2402:8c7f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8c81::-2402:8cbf:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -17524,7 +17527,7 @@ set ipv6_bogons {
     2602:81f:c100::-2602:81f:cfff:ffff:ffff:ffff:ffff:ffff,
     2602:81f:d100::-2602:81f:dfff:ffff:ffff:ffff:ffff:ffff,
     2602:81f:e100::-2602:81f:efff:ffff:ffff:ffff:ffff:ffff,
-    2602:81f:f100::-2602:f203:ffff:ffff:ffff:ffff:ffff:ffff,
+    2602:81f:f100::-2602:f200:ffff:ffff:ffff:ffff:ffff:ffff,
     2602:f21e::/32,
     2602:f2a7:100::-2602:f2a7:ffff:ffff:ffff:ffff:ffff:ffff,
     2602:f79c:1000::-2602:f79c:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -37464,5 +37467,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37458
-# last updated: 2026-12-31T04:55:01Z
+# entry count: 37461
+# last updated: 2026-12-31T20:55:01Z
