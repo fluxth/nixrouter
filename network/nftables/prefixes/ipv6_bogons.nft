@@ -12409,9 +12409,12 @@ set ipv6_bogons {
     2402:8ba1::-2402:8bbf:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8bc1::-2402:8bdf:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8be1::-2402:8bff:ffff:ffff:ffff:ffff:ffff:ffff,
-    2402:8c01::-2402:8c3f:ffff:ffff:ffff:ffff:ffff:ffff,
-    2402:8c41::-2402:8c7f:ffff:ffff:ffff:ffff:ffff:ffff,
-    2402:8c81::-2402:8cbf:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8c01::-2402:8c1f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8c21::-2402:8c3f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8c41::-2402:8c5f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8c61::-2402:8c7f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8c81::-2402:8c9f:ffff:ffff:ffff:ffff:ffff:ffff,
+    2402:8ca1::-2402:8cbf:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8cc1::-2402:8cff:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8d04::-2402:8d3f:ffff:ffff:ffff:ffff:ffff:ffff,
     2402:8d41::-2402:8d7f:ffff:ffff:ffff:ffff:ffff:ffff,
@@ -37464,5 +37467,5 @@ set ipv6_bogons {
     2d00::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff,
   }
 }
-# entry count: 37458
-# last updated: 2027-01-01T00:55:01Z
+# entry count: 37461
+# last updated: 2027-01-01T16:55:01Z
